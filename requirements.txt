@@ -1,0 +1,28 @@
+# Helix Balance — Python dependencies
+#
+# Install with:
+#   pip install -r requirements.txt
+#
+# On some Linux systems you may need:
+#   pip install -r requirements.txt --break-system-packages
+
+# Audio I/O (full-duplex playback + recording via PortAudio)
+sounddevice>=0.4.6
+
+# Numerical / signal processing
+numpy>=1.24.0
+scipy>=1.10.0
+
+# ITU-R BS.1770-4 LUFS loudness measurement
+pyloudnorm>=0.1.1
+
+# MIDI (program change, bank select)
+mido>=1.3.0
+python-rtmidi>=1.5.0
+
+# Config file parsing
+PyYAML>=6.0
+
+# Rich terminal output (tables, colours, progress bars)
+# Gracefully degraded to plain text if not installed
+rich>=13.0.0

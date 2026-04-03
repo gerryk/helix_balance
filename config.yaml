@@ -1,0 +1,82 @@
+# Helix Balance — Configuration File
+# ====================================
+# All settings here can be overridden on the command line.
+# Run `python helix_balance.py --help` for available options.
+
+# ---------------------------------------------------------------------------
+# Audio interface settings
+# ---------------------------------------------------------------------------
+audio:
+  # Substring to match in the audio device name.
+  # Run `python helix_balance.py list-devices` to see available devices.
+  # The Helix typically shows up as "Helix" or "Line 6 Helix".
+  device_name: "Helix"
+
+  # Sample rate — the Helix supports 48000 Hz and 96000 Hz over USB.
+  # 48000 is the default and is recommended.
+  sample_rate: 48000
+
+  # Number of channels to use. 2 = stereo (recommended).
+  # The Helix USB audio interface provides 2 output channels (L+R).
+  channels: 2
+
+# ---------------------------------------------------------------------------
+# Loudness measurement settings
+# ---------------------------------------------------------------------------
+measurement:
+  # Target integrated loudness in LUFS (Loudness Units Full Scale).
+  # -18 LUFS is a common instrument level target.
+  # -23 LUFS is the EBU R128 broadcast standard.
+  # -14 LUFS is the Spotify streaming target.
+  # Choose based on your intended use case.
+  target_lufs: -18.0
+
+  # Test signal type.
+  # "pink_noise"  — Equal energy per octave; good general-purpose signal.
+  # "sine_sweep"  — Log sweep 20 Hz – 20 kHz; useful for frequency response.
+  test_signal: "pink_noise"
+
+  # Duration of the test signal in seconds.
+  # Longer = more accurate LUFS measurement (minimum ~3s; 10s recommended).
+  # Note: the ITU-R BS.1770 gating algorithm needs at least 400ms of active signal.
+  duration_seconds: 10
+
+# ---------------------------------------------------------------------------
+# MIDI settings (for automatic patch loading)
+# ---------------------------------------------------------------------------
+midi:
+  # Substring to match in the MIDI output port name.
+  # Run `python helix_balance.py list-midi` to see available ports.
+  # The Helix typically shows up as "Helix" or "Line 6 Helix".
+  port_name: "Helix"
+
+  # MIDI channel (0-indexed: 0 = Channel 1, 15 = Channel 16).
+  # The Helix defaults to Channel 1 (index 0).
+  # Change this if you have modified the Helix's MIDI channel in Global Settings.
+  channel: 0
+
+  # Seconds to wait after sending a Program Change before measuring.
+  # The Helix typically loads a preset in < 500ms.
+  # A 1.5s buffer avoids measuring mid-load.
+  program_change_delay: 1.5
+
+# ---------------------------------------------------------------------------
+# Helix patch file (.hlx) settings
+# ---------------------------------------------------------------------------
+hlx:
+  # List of "@type" string prefixes that identify output blocks.
+  # These cover known variants across Helix firmware versions.
+  # Add more here if your firmware version uses different type strings.
+  output_block_types:
+    - "HD2_AppDspUnitOutput"        # Standard Output block (most common)
+    - "HD2_AppDspUnitOutputSend"    # Send/Return output variant
+    - "HD2_AppDspUnitOutputUs"      # USB output variant
+
+  # JSON key name for the output level parameter inside an output block.
+  # This is "Level" in all known firmware versions.
+  level_parameter: "Level"
+
+  # Helix output level range in dB.
+  # Do not change unless Line 6 updates the firmware to use a wider range.
+  level_min: -20.0
+  level_max: 20.0
